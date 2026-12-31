@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DUO-X | أزياء عصرية بلمسة مينيمال</title>
+  <meta
+    name="description"
+    content="تسوق أحدث تشكيلات الملابس العصرية من DUO-X — هوديز أوفر سايز، تيشرتات ثقيلة، جاكيتات وبنطلونات بخامات قطن مصرية فاخرة. اطلب مباشرة عبر واتساب مع توصيل لجميع المحافظات."
+  />
+  <meta name="theme-color" content="#1f1c19" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f1c19'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f7f4ee' font-family='sans-serif' font-weight='700' font-size='22'%3EDX%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- شريط الإعلان العلوي -->
+  <div class="announcement-bar" role="region" aria-label="إعلان المتجر">
+    <div class="container announcement-inner">
+      <span>شحن مجاني للطلبات فوق <strong id="free-shipping-banner">2,000 ج.م</strong></span>
+      <span class="dot-sep" aria-hidden="true">•</span>
+      <span>الطلب والتأكيد مباشرة عبر واتساب</span>
+      <span class="dot-sep" aria-hidden="true">•</span>
+      <span>معاينة قبل الاستلام لجميع المحافظات</span>
+    </div>
+  </div>
+
+  <!-- الهيدر الرئيسي -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <div class="header-start">
+        <button
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="فتح القائمة"
+          aria-expanded="false"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+
+        <a href="#top" class="brand-logo" aria-label="DUO-X الصفحة الرئيسية">
+          <span class="brand-wordmark" dir="ltr">DUO-X</span>
+        </a>
+      </div>
+
+      <nav class="main-nav" id="main-nav" aria-label="التنقل الرئيسي">
+        <a href="#collection" class="nav-link">الكولكشن</a>
+        <a href="#duo-feature" class="nav-link">أطقم DUO</a>
+        <a href="#how-to-order" class="nav-link">طريقة الطلب</a>
+        <a href="#contact" class="nav-link">تواصل معنا</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          class="icon-btn"
+          id="search-toggle-btn"
+          type="button"
+          aria-label="بحث في المنتجات"
+          aria-expanded="false"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <button
+          class="cart-btn"
+          id="cart-open-btn"
+          type="button"
+          aria-label="فتح سلة الطلب وتفاصيل الأوردر"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-label">سلة الطلب</span>
+          <span class="cart-badge" id="cart-badge" aria-live="polite">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- شريط البحث القابل للفتح -->
+    <div class="search-panel" id="search-panel" hidden>
+      <div class="container search-panel-inner">
+        <svg class="search-panel-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="ابحث عن هودي، تيشرت، جاكيت، بنطلون..."
+          aria-label="بحث عن منتج"
+        />
+        <button class="search-clear-btn" id="search-clear-btn" type="button" hidden>مسح</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- القسم الرئيسي Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">تشكيلة موسم 2026 / 2027</span>
+          <h1 class="hero-title">
+            ملابس يومية بروح<br />
+            <span dir="ltr" class="inline-brand">DUO-X</span> العصرية
+          </h1>
+          <p class="hero-subtitle">
+            خامات قطن مصرية ثقيلة وقَصّات أوفر سايز مصممة لكولكشن متناغم يجمع بين الراحة والأناقة. اختار قطعتك وأرسل تفاصيل طلبك مباشرة على واتساب في ثوانٍ.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#collection" class="btn btn-primary" id="hero-shop-btn">تسوّق الكولكشن</a>
+            <a
+              href="#"
+              class="btn btn-whatsapp-outline"
+              id="hero-whatsapp-btn"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24m-3.53 3.7c-.21 0-.55.08-.84.39-.29.31-1.1 1.07-1.1 2.61s1.12 3.03 1.28 3.24c.16.21 2.21 3.37 5.36 4.72.75.32 1.33.52 1.79.66.75.24 1.43.21 1.97.13.6-.09 1.85-.76 2.11-1.49.26-.73.26-1.36.18-1.49-.08-.13-.29-.21-.6-.37s-1.85-.91-2.14-1.02-.5-.16-.71.16-.81 1.02-1 1.23-.37.24-.68.08c-.31-.16-1.33-.49-2.53-1.56-.94-.84-1.57-1.87-1.75-2.18s-.02-.48.14-.64c.14-.14.31-.37.47-.55s.21-.31.31-.52.05-.39-.03-.55-.71-1.7-.97-2.33c-.26-.62-.52-.54-.71-.55z"/>
+              </svg>
+              تواصل عبر واتساب
+            </a>
+          </div>
+
+          <dl class="hero-metrics">
+            <div>
+              <dt>خامات قطن 100%</dt>
+              <dd>420 GSM</dd>
+            </div>
+            <div>
+              <dt>شحن سريع</dt>
+              <dd>2–4 أيام</dd>
+            </div>
+            <div>
+              <dt>استبدال سهل</dt>
+              <dd>14 يوماً</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-image-frame">
+            <img
+              src="assets/hero.jpg"
+              alt="موديلان يرتديان تشكيلة DUO-X العصرية بألوان فحمي وحجري"
+              class="hero-img"
+              width="1152"
+              height="864"
+            />
+          </div>
+          <div class="hero-caption-card">
+            <span class="caption-label">إصدار DUO-X الأساسي</span>
+            <strong>طقم متناسق جاهز للطلب</strong>
+            <a href="#duo-feature" class="caption-link">استكشف التفاصيل ←</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم الكولكشن والمنتجات -->
+    <section class="collection-section" id="collection">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">الكولكشن</span>
+            <h2 class="section-title">اختيارات مصممة لك</h2>
+          </div>
+          <p class="section-desc">
+            اضغط على أي قطعة لعرض المقاسات والألوان والخامات، ثم أضفها للسلة أو أرسل تفاصيل الطلب مباشرة عبر واتساب.
+          </p>
+        </div>
+
+        <!-- شريط التصنيفات والفرز -->
+        <div class="controls-bar">
+          <div class="category-tabs" id="category-tabs" role="tablist" aria-label="تصنيفات الملابس"></div>
+
+          <div class="sort-control">
+            <label for="sort-select" class="sr-only">ترتيب المنتجات</label>
+            <select id="sort-select" class="sort-select" aria-label="ترتيب المنتجات">
+              <option value="featured">الترتيب: المميزة أولاً</option>
+              <option value="price-asc">السعر: من الأقل للأعلى</option>
+              <option value="price-desc">السعر: من الأعلى للأقل</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="results-meta" id="results-meta" aria-live="polite"></div>
+
+        <!-- شبكة المنتجات -->
+        <div class="product-grid" id="product-grid"></div>
+
+        <!-- حالة عدم وجود نتائج -->
+        <div class="empty-state" id="empty-state" hidden>
+          <h3>لا توجد قطع مطابقة لبحثك</h3>
+          <p>جرّب كلمة بحث أخرى أو تصفّح كل الكولكشن.</p>
+          <button type="button" class="btn btn-primary" id="reset-filters-btn">عرض كل المنتجات</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- بانر أطقم DUO المميز -->
+    <section class="duo-feature" id="duo-feature">
+      <div class="container duo-feature-grid">
+        <div class="duo-feature-media">
+          <img
+            src="assets/duo-set.jpg"
+            alt="أطقم DUO-X المتناسقة"
+            loading="lazy"
+            width="960"
+            height="720"
+          />
+        </div>
+        <div class="duo-feature-copy">
+          <span class="eyebrow">فلسفة DUO-X</span>
+          <h2 class="section-title">قطعتان تكملان بعضهما بسعر خاص</h2>
+          <p>
+            سواء بتشتري لنفسك أو بتنسّق طقم متكامل لك ولشخص قريب منك، أطقم DUO بتوفرلك نفس الخامات الثقيلة والألوان المتناسقة مع خصم فوري يصل إلى 250 ج.م.
+          </p>
+          <ul class="feature-list">
+            <li>إمكانية اختيار مقاسين مختلفين لنفس الطقم في ملاحظات الطلب</li>
+            <li>معاينة الأوردر بالكامل قبل الدفع عند الاستلام</li>
+            <li>تأكيد سريع خلال دقائق مع فريقنا على واتساب</li>
+          </ul>
+          <button type="button" class="btn btn-primary" id="duo-quick-view-btn">
+            عرض طقم DUO-X الكامل
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- خطوات الطلب -->
+    <section class="steps-section" id="how-to-order">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="eyebrow">سهل وسريع</span>
+          <h2 class="section-title">طريقة الطلب عبر واتساب</h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-num" dir="ltr">01</span>
+            <h3>اختار القطعة والتفاصيل</h3>
+            <p>تصفّح الكولكشن وحدد اللون والمقاس المناسب ليك من جدول المقاسات المرفق بكل قطعة.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num" dir="ltr">02</span>
+            <h3>املأ بيانات التوصيل</h3>
+            <p>افتح تفاصيل الطلب أو سلة المشتريات واكتب الاسم ورقم الموبايل والعنوان لاحتساب الشحن تلقائياً.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-num" dir="ltr">03</span>
+            <h3>أرسل على واتساب فوراً</h3>
+            <p>بضغطة واحدة تتجهز رسالة كاملة بكل تفاصيل الأوردر وتتحوّل تلقائياً لشات واتساب للتأكيد والشحن.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم التواصل المباشر -->
+    <section class="contact-cta" id="contact">
+      <div class="container contact-cta-inner">
+        <div>
+          <span class="eyebrow light">خدمة العملاء</span>
+          <h2 class="section-title light">محتاج مساعدة في المقاس أو عندك استفسار؟</h2>
+          <p class="contact-sub">
+            فريق DUO-X جاهز يرد عليك على واتساب ويساعدك تختار المقاس واللون الأنسب ليك في أي وقت.
+          </p>
+        </div>
+        <a
+          href="#"
+          class="btn btn-whatsapp-solid"
+          id="footer-whatsapp-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24m-3.53 3.7c-.21 0-.55.08-.84.39-.29.31-1.1 1.07-1.1 2.61s1.12 3.03 1.28 3.24c.16.21 2.21 3.37 5.36 4.72.75.32 1.33.52 1.79.66.75.24 1.43.21 1.97.13.6-.09 1.85-.76 2.11-1.49.26-.73.26-1.36.18-1.49-.08-.13-.29-.21-.6-.37s-1.85-.91-2.14-1.02-.5-.16-.71.16-.81 1.02-1 1.23-.37.24-.68.08c-.31-.16-1.33-.49-2.53-1.56-.94-.84-1.57-1.87-1.75-2.18s-.02-.48.14-.64c.14-.14.31-.37.47-.55s.21-.31.31-.52.05-.39-.03-.55-.71-1.7-.97-2.33c-.26-.62-.52-.54-.71-.55z"/>
+          </svg>
+          ابدأ محادثة واتساب الآن
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- الفوتر -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand-wordmark" dir="ltr">DUO-X</span>
+        <p>علامة أزياء عصرية تقدم قطعاً يومية أساسية بخامات قطنية فاخرة وتفاصيل مينيمال. توصيل لجميع محافظات مصر والدفع عند الاستلام.</p>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">روابط سريعة</h3>
+        <ul class="footer-links">
+          <li><a href="#collection">الكولكشن الكامل</a></li>
+          <li><a href="#duo-feature">أطقم DUO</a></li>
+          <li><a href="#how-to-order">طريقة الطلب</a></li>
+          <li><button type="button" class="link-as-btn" id="footer-cart-btn">تفاصيل الطلب والسلة</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">التواصل والمواعيد</h3>
+        <ul class="footer-links">
+          <li>واتساب: <span dir="ltr" id="footer-phone">011 0317 3233</span></li>
+          <li id="footer-hours">يومياً من 11 صباحاً حتى 11 مساءً</li>
+          <li>الدفع عند الاستلام مع معاينة الطلب</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="current-year">2026</span> <span dir="ltr">DUO-X</span>. جميع الحقوق محفوظة.</p>
+      <div class="footer-socials">
+        <a href="#" id="instagram-link" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="#" id="tiktok-link" target="_blank" rel="noopener noreferrer">TikTok</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- زر واتساب عائم للتواصل السريع -->
+  <a
+    href="#"
+    class="floating-wa"
+    id="floating-wa-btn"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="تواصل سريع عبر واتساب"
+    title="تواصل معنا على واتساب"
+  >
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24m-3.53 3.7c-.21 0-.55.08-.84.39-.29.31-1.1 1.07-1.1 2.61s1.12 3.03 1.28 3.24c.16.21 2.21 3.37 5.36 4.72.75.32 1.33.52 1.79.66.75.24 1.43.21 1.97.13.6-.09 1.85-.76 2.11-1.49.26-.73.26-1.36.18-1.49-.08-.13-.29-.21-.6-.37s-1.85-.91-2.14-1.02-.5-.16-.71.16-.81 1.02-1 1.23-.37.24-.68.08c-.31-.16-1.33-.49-2.53-1.56-.94-.84-1.57-1.87-1.75-2.18s-.02-.48.14-.64c.14-.14.31-.37.47-.55s.21-.31.31-.52.05-.39-.03-.55-.71-1.7-.97-2.33c-.26-.62-.52-.54-.71-.55z"/>
+    </svg>
+  </a>
+
+  <!-- مودال تفاصيل المنتج -->
+  <div class="modal-backdrop" id="product-modal-backdrop" hidden>
+    <div
+      class="product-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-product-title"
+    >
+      <button type="button" class="modal-close" id="product-modal-close" aria-label="إغلاق">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="product-modal-grid">
+        <div class="modal-image-wrap">
+          <img id="modal-product-image" src="" alt="" />
+          <span class="product-badge" id="modal-product-badge" hidden></span>
+        </div>
+
+        <div class="modal-details">
+          <span class="eyebrow" id="modal-product-category"></span>
+          <h2 id="modal-product-title" class="modal-title"></h2>
+          <p id="modal-product-subtitle" class="modal-subtitle"></p>
+
+          <div class="modal-price-row">
+            <span class="modal-price" id="modal-product-price"></span>
+            <span class="modal-old-price" id="modal-product-old-price" hidden></span>
+          </div>
+
+          <p id="modal-product-desc" class="modal-desc"></p>
+
+          <!-- اختيار اللون -->
+          <div class="option-group">
+            <div class="option-label">
+              <span>اللون:</span>
+              <strong id="modal-selected-color"></strong>
+            </div>
+            <div class="color-options" id="modal-color-options"></div>
+          </div>
+
+          <!-- اختيار المقاس -->
+          <div class="option-group">
+            <div class="option-label">
+              <span>المقاس:</span>
+              <button type="button" class="size-guide-toggle" id="size-guide-toggle" aria-expanded="false">
+                جدول المقاسات
+              </button>
+            </div>
+            <div class="size-options" id="modal-size-options"></div>
+
+            <div class="size-guide-box" id="size-guide-box" hidden>
+              <table>
+                <thead>
+                  <tr>
+                    <th>المقاس</th>
+                    <th>الصدر (سم)</th>
+                    <th>الطول (سم)</th>
+                    <th>الوزن التقريبي</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>S</td><td>56</td><td>68</td><td>55–68 كجم</td></tr>
+                  <tr><td>M</td><td>59</td><td>71</td><td>68–78 كجم</td></tr>
+                  <tr><td>L</td><td>62</td><td>74</td><td>78–88 كجم</td></tr>
+                  <tr><td>XL</td><td>65</td><td>77</td><td>88–100 كجم</td></tr>
+                  <tr><td>XXL</td><td>68</td><td>79</td><td>100–115 كجم</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- الكمية -->
+          <div class="option-group qty-row">
+            <span class="option-label-inline">الكمية:</span>
+            <div class="qty-stepper">
+              <button type="button" id="modal-qty-dec" aria-label="تقليل الكمية">−</button>
+              <span id="modal-qty-value">1</span>
+              <button type="button" id="modal-qty-inc" aria-label="زيادة الكمية">+</button>
+            </div>
+          </div>
+
+          <!-- أزرار الإجراء -->
+          <div class="modal-actions">
+            <button type="button" class="btn btn-whatsapp-solid btn-block" id="modal-whatsapp-order-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24m-3.53 3.7c-.21 0-.55.08-.84.39-.29.31-1.1 1.07-1.1 2.61s1.12 3.03 1.28 3.24c.16.21 2.21 3.37 5.36 4.72.75.32 1.33.52 1.79.66.75.24 1.43.21 1.97.13.6-.09 1.85-.76 2.11-1.49.26-.73.26-1.36.18-1.49-.08-.13-.29-.21-.6-.37s-1.85-.91-2.14-1.02-.5-.16-.71.16-.81 1.02-1 1.23-.37.24-.68.08c-.31-.16-1.33-.49-2.53-1.56-.94-.84-1.57-1.87-1.75-2.18s-.02-.48.14-.64c.14-.14.31-.37.47-.55s.21-.31.31-.52.05-.39-.03-.55-.71-1.7-.97-2.33c-.26-.62-.52-.54-.71-.55z"/>
+              </svg>
+              اطلب القطعة عبر واتساب
+            </button>
+            <button type="button" class="btn btn-primary btn-block" id="modal-add-to-cart-btn">
+              أضف إلى سلة الطلب
+            </button>
+          </div>
+
+          <dl class="specs-list">
+            <div><dt>القَصّة</dt><dd id="modal-spec-fit"></dd></div>
+            <div><dt>الخامة</dt><dd id="modal-spec-fabric"></dd></div>
+            <div><dt>العناية</dt><dd id="modal-spec-care"></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- درج سلة الطلب وتفاصيل الأوردر -->
+  <div class="drawer-backdrop" id="cart-drawer-backdrop" hidden>
+    <aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
+      <div class="drawer-header">
+        <div>
+          <h2 id="cart-drawer-title">تفاصيل الطلب</h2>
+          <p class="drawer-subtitle" id="drawer-subtitle">أكمل بياناتك وأرسل الطلب مباشرة عبر واتساب</p>
+        </div>
+        <button type="button" class="modal-close static" id="cart-close-btn" aria-label="إغلاق سلة الطلب">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- شريط التقدم للشحن المجاني -->
+      <div class="shipping-progress" id="shipping-progress" hidden>
+        <p id="shipping-progress-text"></p>
+        <div class="progress-track">
+          <div class="progress-fill" id="shipping-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="drawer-body" id="drawer-body">
+        <!-- حالة السلة الفارغة -->
+        <div class="cart-empty" id="cart-empty">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <h3>سلة الطلب فارغة حالياً</h3>
+          <p>اختر أي قطعة من الكولكشن لتظهر هنا مع كامل تفاصيل الطلب والتواصل على واتساب.</p>
+          <button type="button" class="btn btn-primary" id="browse-from-cart-btn">تصفّح الكولكشن</button>
+        </div>
+
+        <!-- محتوى السلة + نموذج تفاصيل الطلب -->
+        <div id="cart-filled" hidden>
+          <div class="cart-items" id="cart-items"></div>
+
+          <form class="order-form" id="order-form" novalidate>
+            <h3 class="form-section-title">بيانات التوصيل للتأكيد عبر واتساب</h3>
+
+            <div class="field">
+              <label for="customer-name">الاسم بالكامل <span class="req">*</span></label>
+              <input type="text" id="customer-name" name="name" placeholder="مثال: أحمد محمد" required />
+            </div>
+
+            <div class="field">
+              <label for="customer-phone">رقم الموبايل (واتساب) <span class="req">*</span></label>
+              <input type="tel" id="customer-phone" name="phone" dir="ltr" placeholder="01012345678" required />
+            </div>
+
+            <div class="field">
+              <label for="customer-region">المحافظة / المنطقة <span class="req">*</span></label>
+              <select id="customer-region" name="region" required></select>
+            </div>
+
+            <div class="field">
+              <label for="customer-address">العنوان بالتفصيل <span class="req">*</span></label>
+              <textarea
+                id="customer-address"
+                name="address"
+                rows="2"
+                placeholder="الشارع، رقم العمارة، الدور، الشقة، علامة مميزة"
+                required
+              ></textarea>
+            </div>
+
+            <div class="field">
+              <label for="customer-notes">ملاحظات إضافية (اختياري)</label>
+              <input
+                type="text"
+                id="customer-notes"
+                name="notes"
+                placeholder="مثال: مقاس مختلف للقطعة الثانية أو ميعاد الاستلام"
+              />
+            </div>
+
+            <div class="form-error" id="form-error" role="alert" hidden></div>
+
+            <!-- ملخص الفاتورة -->
+            <div class="order-summary">
+              <div class="summary-row">
+                <span>إجمالي المنتجات</span>
+                <span id="summary-subtotal">0 ج.م</span>
+              </div>
+              <div class="summary-row">
+                <span>مصاريف الشحن</span>
+                <span id="summary-shipping">0 ج.م</span>
+              </div>
+              <div class="summary-row total">
+                <span>الإجمالي النهائي</span>
+                <span id="summary-total">0 ج.م</span>
+              </div>
+            </div>
+
+            <!-- معاينة رسالة واتساب -->
+            <details class="wa-preview">
+              <summary>معاينة رسالة الطلب الجاهزة للواتساب</summary>
+              <pre id="wa-preview-text"></pre>
+            </details>
+
+            <div class="drawer-actions">
+              <button type="submit" class="btn btn-whatsapp-solid btn-block" id="submit-whatsapp-btn">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24m-3.53 3.7c-.21 0-.55.08-.84.39-.29.31-1.1 1.07-1.1 2.61s1.12 3.03 1.28 3.24c.16.21 2.21 3.37 5.36 4.72.75.32 1.33.52 1.79.66.75.24 1.43.21 1.97.13.6-.09 1.85-.76 2.11-1.49.26-.73.26-1.36.18-1.49-.08-.13-.29-.21-.6-.37s-1.85-.91-2.14-1.02-.5-.16-.71.16-.81 1.02-1 1.23-.37.24-.68.08c-.31-.16-1.33-.49-2.53-1.56-.94-.84-1.57-1.87-1.75-2.18s-.02-.48.14-.64c.14-.14.31-.37.47-.55s.21-.31.31-.52.05-.39-.03-.55-.71-1.7-.97-2.33c-.26-.62-.52-.54-.71-.55z"/>
+                </svg>
+                إرسال تفاصيل الطلب على واتساب
+              </button>
+              <button type="button" class="btn btn-ghost btn-block" id="copy-order-btn">
+                نسخ تفاصيل الطلب
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- إشعار Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
